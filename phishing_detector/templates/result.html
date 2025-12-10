@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Result · AI Phishing URL Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at 0% 0%, #4f46e5 0, transparent 60%),
+                  radial-gradient(circle at 100% 100%, #ec4899 0, transparent 55%),
+                  radial-gradient(circle at 0% 100%, #22c55e 0, transparent 55%),
+                  #020617;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow:
+        0 20px 45px rgba(15, 23, 42, 0.8),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+    }
+    .mac-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center text-slate-100 px-4">
+  <div class="max-w-2xl w-full">
+    <div class="glass-panel rounded-3xl overflow-hidden">
+
+      <!-- MacOS Title Bar -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-700/60 bg-slate-900/40">
+        <div class="flex items-center gap-2 mac-dots">
+          <span class="bg-red-500"></span>
+          <span class="bg-amber-400"></span>
+          <span class="bg-emerald-500"></span>
+        </div>
+        <div class="text-xs tracking-wide uppercase text-slate-400">
+          AI-Based Phishing URL Detector · Result
+        </div>
+        <div class="w-6"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Analysis Result
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300">
+            Here’s what the model thinks about the URL you submitted.
+          </p>
+        </div>
+
+        <!-- URL Card -->
+        <div class="rounded-2xl border border-slate-600/70 bg-slate-900/50 px-4 py-3 text-sm">
+          <p class="text-[11px] uppercase tracking-wide text-slate-400 mb-1">
+            URL Analyzed
+          </p>
+          <p class="font-mono text-xs sm:text-[13px] break-all text-slate-100">
+            {{ url }}
+          </p>
+        </div>
+
+        <!-- Prediction Card -->
+        {% if label == "Phishing" %}
+          <div class="rounded-2xl border border-rose-500/60 bg-rose-900/35 px-4 py-4 space-y-2">
+            <p class="text-lg font-semibold text-rose-100 flex items-center gap-2">
+              <span>⚠️ Phishing Detected</span>
+            </p>
+            <p class="text-sm text-rose-50/90">
+              The model predicts this URL is most likely
+              <span class="font-semibold">PHISHING / MALICIOUS</span>.
+            </p>
+            <p class="text-xs text-rose-100/90">
+              Estimated confidence:
+              <span class="font-semibold">{{ prob_phishing }}%</span> phishing,
+              <span class="font-semibold">{{ prob_legit }}%</span> legitimate.
+            </p>
+          </div>
+        {% else %}
+          <div class="rounded-2xl border border-emerald-500/60 bg-emerald-900/35 px-4 py-4 space-y-2">
+            <p class="text-lg font-semibold text-emerald-100 flex items-center gap-2">
+              <span>✅ Likely Legitimate</span>
+            </p>
+            <p class="text-sm text-emerald-50/90">
+              The model predicts this URL appears
+              <span class="font-semibold">LEGITIMATE</span>.
+            </p>
+            <p class="text-xs text-emerald-100/90">
+              Estimated confidence:
+              <span class="font-semibold">{{ prob_legit }}%</span> legitimate,
+              <span class="font-semibold">{{ prob_phishing }}%</span> phishing.
+            </p>
+          </div>
+        {% endif %}
+
+        <!-- Confidence List -->
+        <div class="rounded-2xl border border-slate-600/70 bg-slate-900/40 px-4 py-3 text-xs text-slate-300 space-y-2">
+          <p class="uppercase tracking-wide text-[11px] text-slate-400">
+            Model Confidence Breakdown
+          </p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Phishing probability: <span class="font-semibold">{{ prob_phishing }}%</span></li>
+            <li>Legitimate probability: <span class="font-semibold">{{ prob_legit }}%</span></li>
+          </ul>
+          <p class="text-[11px] text-slate-400 mt-2">
+            This is based on features like URL length, use of special characters,
+            subdomains, HTTPS usage, and other phishing patterns.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-700/70 pt-4">
+          <a
+            href="/"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-slate-600/80 text-sm font-medium hover:bg-slate-700/90 hover:border-slate-400/80 transition"
+          >
+            🔁 Analyze Another URL
+          </a>
+          <p class="text-[11px] text-slate-400 text-right">
+            Not a replacement for real-world threat intelligence.

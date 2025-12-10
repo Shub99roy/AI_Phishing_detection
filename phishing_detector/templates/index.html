@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Phishing URL Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at 0% 0%, #4f46e5 0, transparent 60%),
+                  radial-gradient(circle at 100% 100%, #ec4899 0, transparent 55%),
+                  radial-gradient(circle at 0% 100%, #22c55e 0, transparent 55%),
+                  #020617;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow:
+        0 20px 45px rgba(15, 23, 42, 0.8),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+    }
+    .mac-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center text-slate-100 px-4">
+  <div class="max-w-2xl w-full">
+    <div class="glass-panel rounded-3xl overflow-hidden">
+
+      <!-- MacOS Title Bar -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-700/60 bg-slate-900/40">
+        <div class="flex items-center gap-2 mac-dots">
+          <span class="bg-red-500"></span>
+          <span class="bg-amber-400"></span>
+          <span class="bg-emerald-500"></span>
+        </div>
+        <div class="text-xs tracking-wide uppercase text-slate-400">
+          AI-Based Phishing URL Detector
+        </div>
+        <div class="w-6"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+            AI Phishing URL Scanner
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300">
+            Paste any website URL below and our model will predict whether it is
+            <span class="font-semibold text-emerald-300">Legitimate</span> or
+            <span class="font-semibold text-rose-300">Phishing</span>, along with confidence scores.
+          </p>
+        </div>
+
+        {% if error %}
+          <div class="rounded-2xl border border-rose-500/50 bg-rose-900/40 px-4 py-3 text-sm text-rose-100 flex gap-3 items-start">
+            <span class="mt-0.5">⚠️</span>
+            <p>{{ error }}</p>
+          </div>
+        {% endif %}
+
+        <form method="POST" action="/predict" class="space-y-4">
+          <div class="space-y-2">
+            <label for="url" class="block text-xs font-medium tracking-wide uppercase text-slate-300">
+              Website URL
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-xs text-slate-400">
+                🔗
+              </span>
+              <input
+                type="text"
+                id="url"
+                name="url"
+                placeholder="https://example.com/login"
+                class="w-full pl-9 pr-3 py-2.5 rounded-2xl bg-slate-900/70 border border-slate-600/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder:text-slate-500"
+              />
+            </div>
+            <p class="text-[11px] text-slate-400">
+              Tip: Try something like
+              <span class="font-mono text-slate-200">https://github.com/login</span> (legit)
+              or
+              <span class="font-mono text-rose-300">http://secure-paypa1-login.com/session</span> (phishy).
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-sm font-medium shadow-lg shadow-indigo-900/50 hover:shadow-pink-900/50 hover:scale-[1.01] active:scale-[0.99] transition-transform"
+          >
+            <span>Analyze URL</span>
+            <span class="text-lg">⚡</span>
+          </button>
+        </form>
+
+        <div class="border-t border-slate-700/70 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p class="text-[11px] text-slate-400">
+            
+          </p>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
