@@ -63,3 +63,86 @@ Phishing attacks are one of the most common cybersecurity threats today. This sy
 
 ## 📂 Project Structure
 
+phishing-detector/
+│
+├── data/
+│ └── phishing_dataset.csv
+├── models/
+│ └── phishing_model.joblib
+├── phishing_detector/
+│ ├── app.py
+│ ├── train.py
+│ ├── predictor.py
+│ ├── features.py
+│ ├── data_loader.py
+│ └── templates/
+│ ├── index.html
+│ └── result.html
+├── assets/
+│ ├── home.png
+│ └── result.png
+├── requirements.txt
+└── README.md
+
+
+---
+
+## 🏃 How To Run This Project
+
+### ✅ 1. Create Virtual Environment
+```bash
+python -m venv venv
+source venv/bin/activate
+
+✅ 2. Install Dependencies
+pip install -r requirements.txt
+
+✅ 3. Train the ML Model
+python -m phishing_detector.train
+
+✅ 4. Run the Web App
+python -m phishing_detector.app
+
+
+Open in browser:
+
+http://127.0.0.1:5000
+
+✅ Example Test URLs
+Legitimate:
+https://github.com/login
+https://google.com
+
+Phishing:
+http://secure-faceb00k.com/ow9lah0o9av8
+http://secure-paypa1-login.com/session
+
+📊 Model Performance
+
+Algorithm Used: Random Forest
+
+Accuracy: 90%+ on balanced dataset
+
+Works on both short & long phishing URLs
+
+🎯 Key Features
+
+✔ Live URL scanning
+✔ Instant phishing detection
+✔ Glass morphism Mac UI
+✔ ML-powered predictions
+✔ Resume & internship ready
+✔ Cybersecurity + AI Project
+
+👨‍💻 Developed By
+
+Shubham Roy
+Cybersecurity & AI Enthusiast
+GitHub: https://github.com/Shub99roy
+
+⚠️ Disclaimer
+
+This tool is for educational and research purposes only.
+Do not use it as the sole decision-maker for financial or security actions.
+
+⭐ If you like this project, don’t forget to star the repository!
